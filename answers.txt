@@ -58,6 +58,8 @@ After running the program, it prints:
 
 We also changed the message in `file1.c` and compiled the program again to see the new output.
 
+After the change, I noticed that the output appeared on the same line as the terminal prompt because the `printf()` statement did not include `\n`. Adding `\n` moves the terminal cursor to the next line.
+
 ## Exercise 6: Shared Libraries Using ldd
 
 In this exercise, we create a simple C program that prints a message.
@@ -73,7 +75,6 @@ Then we use:
 This command shows the shared libraries used by the program.
 
 The output shows:
-
 - `linux-vdso.so.1`: A virtual shared object provided by Linux.
 - `libc.so.6`: The standard C library, which contains functions such as `printf()`.
 - `ld-linux-x86-64.so.2`: The dynamic linker/loader that helps load the required shared libraries.
