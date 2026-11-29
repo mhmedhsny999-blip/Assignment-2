@@ -1,0 +1,93 @@
+# Assignment 2 – Basic Forks and C Style Development
+
+## Exercise 1: Process Creation Using fork()
+
+The `fork()` function is used to create a new process called a child process.
+
+The process that calls `fork()` is the parent process. After calling it, both processes continue running.
+
+The return value of `fork()` is different for each process:
+- The parent process gets the child's PID.
+- The child process gets 0.
+- If the result is -1, the process could not be created.
+
+In this example, both the parent and child processes print their process IDs.
+
+## Exercise 2: Running a Process in the Background
+
+The command `sleep 300 &` runs the sleep process in the background for 300 seconds.
+
+The `&` symbol allows us to use the terminal while the process is still running.
+
+We use the `jobs` command to see the background processes and their status.
+
+## Exercise 3: Finding and Terminating a Process
+
+We use `ps aux | grep sleep` to search for the sleep process.
+
+The `ps aux` command shows the running processes, and `grep sleep` searches for the process that contains the word sleep.
+
+To stop the process, we use `kill PID`, replacing PID with the process ID.
+
+We can use the same search command again to check if the process has stopped.
+
+## Exercise 4: Stopping and Resuming a Process
+
+The command `kill -STOP PID` pauses a running process.
+
+The process stays in memory but stops executing.
+
+To continue the process, we use `kill -CONT PID`.
+
+This allows us to stop and resume a process using Linux signals.
+
+## Exercise 5: Linking Multiple C Files
+
+In this exercise, we use two C files.
+
+- `file1.c` contains a function called `hello()`.
+- `file2.c` contains the `main()` function, which calls `hello()`.
+
+We use the following command to compile and link the two files:
+
+`gcc file1.c file2.c -o output_program`
+
+After running the program, it prints:
+
+`Hello from file1`
+
+We also changed the message in `file1.c` and compiled the program again to see the new output.
+
+## Exercise 6: Shared Libraries Using ldd
+
+In this exercise, we create a simple C program that prints a message.
+
+We compile it using:
+
+`gcc simple_program.c -o simple_program`
+
+Then we use:
+
+`ldd simple_program`
+
+This command shows the shared libraries used by the program.
+
+The output shows:
+
+- `linux-vdso.so.1`: A virtual shared object provided by Linux.
+- `libc.so.6`: The standard C library, which contains functions such as `printf()`.
+- `ld-linux-x86-64.so.2`: The dynamic linker/loader that helps load the required shared libraries.
+
+## Question 1: What is the Job of the Linker?
+
+The linker combines object files and libraries to create an executable program.
+
+It also connects functions and variables that are used in different source files.
+
+For example, in Exercise 5, the linker connects the `hello()` function in `file1.c` with the `main()` function in `file2.c`.
+
+## Question 2: What is the Job of the Loader?
+
+The loader loads the executable program into memory so the operating system can run it.
+
+It also loads the required shared libraries and prepares the program to start running.
